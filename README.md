@@ -7,7 +7,7 @@ The public CLI and agent skill for Amberly. Query exact-SHA review decisions, ev
 Create a scoped token under **Settings → Agent access**, then:
 
 ```sh
-npm install --global github:amberlyhq/amberly-agent
+npm install --global https://github.com/amberlyhq/amberly-agent/archive/refs/heads/main.tar.gz
 export AMBERLY_API_TOKEN="ambl_live_..."
 amberly auth status --json
 amberly reviews list --repository owner/repository --json
