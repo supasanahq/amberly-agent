@@ -19,7 +19,7 @@ amberly reviews list --cursor '<nextCursor>' --json
 amberly reviews get '<review-id>' --json
 ```
 
-Follow `nextCursor` until it is `null` when the task needs every matching review. A dossier contains the final decision, canonical finding IDs and latest dispositions, evidence, source links, persisted agent reports, GitHub read ledger, and timeline.
+Follow `nextCursor` until it is `null` when the task needs every matching review. A dossier contains the final decision, actionable finding IDs and latest dispositions, the optional presentation, evidence, source links, persisted agent reports, tool evidence, and timeline.
 
 ## Write command
 

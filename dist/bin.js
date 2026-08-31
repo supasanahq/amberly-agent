@@ -42,7 +42,10 @@ async function apiRequest(runtime, path, init, flags) {
   const response = await runtime.fetch(new Request(`${base}${path}`, { ...init, headers }));
   const data = await response.json().catch(() => null);
   if (!response.ok) {
-    runtime.stderr(`${data?.error?.code ?? "REQUEST_FAILED"}: ${data?.error?.message ?? `HTTP ${response.status}`}`);
+    const error = typeof data === "object" && data !== null && "error" in data && typeof data.error === "object" && data.error !== null ? data.error : null;
+    const code = error && "code" in error && typeof error.code === "string" ? error.code : "REQUEST_FAILED";
+    const message = error && "message" in error && typeof error.message === "string" ? error.message : `HTTP ${response.status}`;
+    runtime.stderr(`${code}: ${message}`);
     return { ok: false, code: 1 };
   }
   return { ok: true, data };

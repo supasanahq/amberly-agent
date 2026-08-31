@@ -15,5 +15,5 @@ Amberly reviews one exact pull-request revision. `baseSha` and `headSha` are par
 - Prefer exact code/service links and persisted evidence over report prose.
 - Keep missing evidence visible. Do not fill a named gap with an assumption.
 - Repository or file overlap is correlation. Call it a collision or conflict only when the dossier contains explicit incompatibility evidence.
-- `canonicalFindings` are the durable finding records used for dispositions. The final decision's `findings` are the presentation selected for that exact review.
+- `actionableFindings` are durable API finding records used for dispositions. The final decision's `findings` and optional `presentation` explain what Amberly selected for that exact review.
 - A successful local check, hosted CI run, deployment, and production behavior are different facts. State which one the dossier proves.

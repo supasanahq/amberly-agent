@@ -1,6 +1,6 @@
 # Amberly for agents
 
-The public CLI and agent skill for Amberly. Query exact-SHA review decisions, evidence, agent reports, and canonical findings without scraping the UI.
+The public CLI and agent skill for Amberly. Query exact-SHA review decisions, evidence, agent reports, and actionable findings without scraping the UI.
 
 ## CLI
 

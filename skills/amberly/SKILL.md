@@ -1,6 +1,6 @@
 ---
 name: amberly
-description: Query Amberly change reviews, inspect exact-SHA evidence and agent reports, or record the outcome of a canonical finding through the Amberly CLI.
+description: Query Amberly change reviews, inspect exact-SHA evidence and agent reports, or record the outcome of an actionable finding through the Amberly CLI.
 ---
 
 # Amberly
@@ -26,7 +26,7 @@ Use the `amberly` CLI. It returns JSON, so inspect fields directly instead of sc
 
 `findings disposition` records human outcome evidence. It does not edit the review or merge code.
 
-- Use a finding ID from `canonicalFindings`, never a title or array position.
+- Use an `id` from `actionableFindings`, never a title, presentation `findingId`, or array position.
 - Explain the intended write and require the user's authorization immediately before running it.
 - Supply a stable `--idempotency-key` so a retry cannot create two outcomes.
 - Do not retry `IDEMPOTENCY_KEY_CONFLICT`; choose a new key only for genuinely different input.
