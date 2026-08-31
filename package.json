@@ -11,7 +11,13 @@
   },
   "homepage": "https://github.com/amberlyhq/amberly-agent#readme",
   "bugs": "https://github.com/amberlyhq/amberly-agent/issues",
-  "keywords": ["amberly", "cli", "mcp", "code-review", "ai-agent"],
+  "keywords": [
+    "amberly",
+    "cli",
+    "mcp",
+    "code-review",
+    "ai-agent"
+  ],
   "bin": {
     "amberly": "./dist/bin.js"
   },
