@@ -1,21 +1,39 @@
-name: CI
-
+name: Candidate validation
 on:
   pull_request:
-  push:
-    branches: [main]
-
+  workflow_dispatch:
 permissions:
   contents: read
-
+concurrency:
+  group: candidate-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  check:
+  candidate:
+    name: Delivery validation
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
           bun-version: 1.4.0
       - run: bun install --frozen-lockfile
       - run: bun run check
       - run: git diff --exit-code -- dist/bin.js
+      - name: Install the CLI and skill in an empty consumer
+        run: |
+          work=$(mktemp -d)
+          bun pm pack --ignore-scripts --destination "$work"
+          cd "$work"
+          printf '{"private":true}\n' > package.json
+          bun add --ignore-scripts ./*.tgz
+          test -s node_modules/@amberly/cli/skills/amberly/SKILL.md
+          status=0
+          node_modules/.bin/amberly auth status 2>stderr || status=$?
+          test "$status" = 2
+          grep -F 'AMBERLY_API_TOKEN is required' stderr
